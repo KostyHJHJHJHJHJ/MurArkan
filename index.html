@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мур-Аркан | Закрытый клуб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #08080a;
+      --text-main: #e6e6e8;
+      --text-muted: #8a8a93;
+      --accent-gold: #c3a370;
+      --accent-dark-red: #3a1018;
+      --font-head: 'Playfair Display', serif;
+      --font-body: 'Montserrat', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Анимации */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Структура */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    /* Типографика */
+    h1, h2, h3 {
+      font-family: var(--font-head);
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 24px;
+      color: var(--accent-gold);
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    strong {
+      font-weight: 500;
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle at center, #1a1a24 0%, var(--bg-color) 70%);
+      position: relative;
+    }
+
+    .hero p {
+      max-width: 400px;
+      margin-top: 20px;
+    }
+
+    /* Анимированная стрелка */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: var(--text-muted);
+      opacity: 0.5;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      animation: bounce 2.5s infinite;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .scroll-indicator svg {
+      width: 32px;
+      height: 32px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .scroll-indicator.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translate(-50%, 0); }
+      40% { transform: translate(-50%, -15px); }
+      60% { transform: translate(-50%, -7px); }
+    }
+
+    /* Фотографии */
+    .photo-frame {
+      width: 100%;
+      margin: 40px 0;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Виньетка для интеграции фото в темный фон */
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      box-shadow: inset 0 0 40px rgba(8, 8, 10, 0.7);
+      pointer-events: none;
+    }
+
+    /* Пути к фото согласно структуре папок */
+    .img-1 { height: 450px; background-image: url('photos/home.jpeg'); }
+    .img-2 { height: 350px; background-image: url('photos/carts.jpeg'); }
+    .img-3 { height: 400px; background-image: url('photos/restourant.jpeg'); }
+    .img-4 { height: 350px; background-image: url('photos/meditation.jpg'); }
+    .map-image { height: 250px; background-image: url('photos/maps.jpg'); }
+
+    /* Блок элегантного отзыва вместо фейкового чата */
+    .testimonial-block {
+      margin: 40px 0;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(18, 18, 22, 0.8), rgba(26, 26, 36, 0.4));
+      border-left: 2px solid var(--accent-gold);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .testimonial-text {
+      font-size: 1.15rem;
+      font-style: italic;
+      font-family: var(--font-head);
+      color: var(--text-main);
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .testimonial-author {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* Разделитель */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background-color: var(--accent-gold);
+      margin: 40px auto;
+      opacity: 0.3;
+    }
+
+    /* Списки */
+    ul {
+      list-style: none;
+      margin-bottom: 30px;
+      text-align: left;
+      display: inline-block;
+    }
+
+    li {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      padding-left: 30px;
+      position: relative;
+      font-weight: 300;
+    }
+
+    li span {
+      position: absolute;
+      left: 0;
+      top: 2px;
+    }
+
+    /* Локация */
+    .location-block {
+      text-align: center;
+      background: linear-gradient(180deg, transparent, #0f0f13);
+      padding: 60px 30px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border: 1px solid rgba(195, 163, 112, 0.1);
+    }
+
+    .address {
+      font-size: 1.2rem;
+      color: var(--text-main);
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    /* Унифицированные кнопки */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      background-color: rgba(195, 163, 112, 0.05);
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      text-decoration: none;
+      border: 1px solid var(--accent-gold);
+      border-radius: 4px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-gold);
+      color: var(--bg-color);
+      box-shadow: 0 0 20px rgba(195, 163, 112, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 80px;
+      font-family: var(--font-head);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      padding-bottom: 50px;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 1.8rem; }
+      .hero { padding: 0 20px; }
+      .img-1, .img-3 { height: 300px; }
+      .img-2, .img-4 { height: 250px; }
+      .testimonial-block { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero reveal">
+  <h1>Мур-Аркан</h1>
+  <h3>Закрытый клуб теневой терапии</h3>
+  <p>Там, где тень становится силой.</p>
+
+  <div class="scroll-indicator" id="scrollIndicator">
+    <svg viewBox="0 0 24 24">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </div>
+</section>
+
+<div class="container">
+
+  <section class="reveal">
+    <p><strong>Ты уже всё попробовала.</strong><br>
+      Психологов. Медитации. Расклады на кухне. Аффирмации в зеркало.</p>
+    <p>А внутри — всё то же самое.</p>
+
+    <div class="photo-frame img-1"></div>
+  </section>
+
+  <section class="reveal">
+    <p><strong>Мур-Аркан — это место, куда не гуглят.</strong><br>
+      Сюда попадают по приглашению. QR от того, кто уже был.<br>
+      15 000 за вечер. Без вывески. Без сторис.</p>
+
+    <p>Здесь бенгальские коты ходят между столами, пока сертифицированный психолог-сексолог ведёт тебя через расклад, который ты побоялась бы сделать сама.</p>
+
+    <p>Не «что меня ждёт в любви».<br>
+      А <strong>«чего я на самом деле хочу — и почему боюсь это взять».</strong></p>
+
+    <div class="photo-frame img-2"></div>
+  </section>
+
+  <div class="divider reveal"></div>
+
+  <section class="reveal">
+    <h2>Почему сюда возвращаются</h2>
+    <p>Кортизол падает за 12 минут — это коты.<br>
+      Стены падают за 40 минут — это сексолог.<br>
+      Решения приходят за вечер — это ты, просто в правильном месте.</p>
+
+    <p><strong>Пространство, где можно снять маску.</strong><br>
+      К нам приходят те, чьи имена мы не называем. Они приходят без камер. Потому что здесь можно быть настоящей.</p>
+
+    <div class="photo-frame img-3"></div>
+  </section>
+
+  <div class="divider reveal"></div>
+
+  <section class="reveal">
+    <h2>Карьерный Аркан</h2>
+    <p>После основного расклада — закрытая сессия.<br>
+      Бизнес-коуч из того самого окружения + таролог.<br>
+      90 минут, которые перепрошивают твоё отношение к деньгам.</p>
+
+    <p>Конкретный разбор: почему ты стоишь на месте и как сделать квантовый скачок за 90 дней.</p>
+
+    <!-- Элегантный блок отзыва вместо скрина переписки -->
+    <div class="testimonial-block">
+      <div class="testimonial-text">
+        «После Мур-Аркана я просто подняла прайс, и мне сказали "Да". Я наконец-то перестала извиняться за то, что хочу большего. Это просто другая реальность».
+      </div>
+      <div class="testimonial-author">— Резидент клуба</div>
+    </div>
+  </section>
+
+  <section class="reveal" style="text-align: center;">
+    <h2>Что ты получишь за вечер</h2>
+
+    <ul>
+      <li><span>🐈</span> Снижение тревоги через котов (фелинотерапия)</li>
+      <li><span>🔮</span> Глубинный расклад с психологом-сексологом</li>
+      <li><span>💰</span> Карьерный Аркан — закрытая сессия про стратегию</li>
+      <li><span>🧘‍♀️</span> Практики расслабления и заземления</li>
+    </ul>
+
+    <div class="photo-frame img-4"></div>
+  </section>
+
+  <section class="reveal location-block">
+    <h2>Точка входа</h2>
+    <p class="address">Яснополянская улица 3к3, подъезд 1</p>
+
+    <div class="photo-frame map-image" style="margin-top: 0;"></div>
+
+    <div style="margin-top: 40px;">
+      <p><strong>Мест на ближайший вечер: 4</strong></p>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">
+        Вход — по заявке. Мы не берем всех.
+      </p>
+
+      <div class="btn-group">
+        <a href="https://yandex.ru/maps?text=55.722709,37.786668&si=ryqfpctf688qk81028aa95t6fc" target="_blank" class="btn">Открыть карту</a>
+        <a href="https://t.me/mur_arkan" target="_blank" class="btn">Написать менеджеру</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer-text reveal">Мур-Аркан. Там, где тень становится силой.</p>
+</div>
+
+<!-- Скрипты: логика скролла и анимации появления -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // 1. Исчезновение стрелки
+    const scrollIndicator = document.getElementById("scrollIndicator");
+    const handleScroll = () => {
+      if (window.scrollY > 30) {
+        scrollIndicator.classList.add("hidden");
+        window.removeEventListener("scroll", handleScroll);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+
+    // 2. Плавное появление (Intersection Observer)
+    const observerOptions = { root: null, rootMargin: "0px", threshold: 0.15 };
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  });
+</script>
+</body>
+</html>
